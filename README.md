@@ -3,6 +3,8 @@
 A small, fast Android remote for **qBittorrent** on your own PC, over your home Wi-Fi.
 Native Kotlin with no UI libraries. The APK is about 125 KB.
 
+**[⬇ Download qBitRemote-1.1.1.apk](https://github.com/FenerHotspur/qbit-remote/raw/main/download/qBitRemote-1.1.1.apk)**: open it on the phone and allow "install unknown apps" if Android asks.
+
 ## Features
 - **Automatic pairing**: scans the phone's Wi-Fi subnet for the qBittorrent Web UI, remembers the PC and reconnects on launch and when the network changes.
 - **Secure login**: uses the normal qBittorrent Web UI login. The password is stored AES-256-GCM encrypted with an Android Keystore key. Authentication is never bypassed.
