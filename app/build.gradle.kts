@@ -1,11 +1,12 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 android {
     namespace = "dk.sefblood.qbremote"
-    compileSdk = (project.findProperty("csdk") as String?)?.toInt() ?: 34
+    compileSdk = (project.findProperty("csdk") as String?)?.toInt() ?: 36
     (project.findProperty("btools") as String?)?.let { buildToolsVersion = it }
 
     defaultConfig {
@@ -30,9 +31,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 }
+
+kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
