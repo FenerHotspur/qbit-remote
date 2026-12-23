@@ -1,0 +1,30 @@
+# Build check: every push and pull request must produce a debug and a release APK.
+# The release APK here is signed with the CI runner's debug key, so it does not install over a
+# build from the owner's laptop (different key). Use it as a build check; release builds stay
+# on the laptop (see README).
+name: Build APK
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: gradle/actions/wrapper-validation@v6
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build debug and release APK
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug assembleRelease lintDebug
+      - uses: actions/upload-artifact@v6
+        with:
+          name: qbit-remote-apk
+          path: app/build/outputs/apk/**/*.apk
+          retention-days: 14
