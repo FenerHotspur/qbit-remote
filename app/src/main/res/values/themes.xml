@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="bg">#0E0F12</color>
-    <color name="icon_bg">#14161B</color>
+    <color name="icon_bg">#2857D0</color>
     <color name="accent">#4C8DFF</color>
 
     <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
